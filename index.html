@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додаток для пошуку фільмів</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Пошук фільмів</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Введіть назву фільму..." autocomplete="off">
+                <div id="autocompleteResults" class="autocomplete-dropdown hidden"></div>
+            </div>
+            <div class="filters">
+                <select id="yearFilter">
+                    <option value="">Усі роки</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2020">2020-ті</option>
+                    <option value="2010">2010-ті</option>
+                </select>
+                <button id="toggleWatchlistBtn" class="btn">Мій список відстеження</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="movieDetailsContainer" class="movie-details-section hidden"></section>
+
+        <section class="movies-section">
+            <h2 id="sectionTitle">Популярні результати</h2>
+            <div id="moviesGrid" class="movies-grid"></div>
+            <div id="skeletonLoader" class="movies-grid hidden">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+            <div id="errorMessage" class="error-message hidden"></div>
+            <div id="infiniteScrollTrigger" class="scroll-trigger"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
